@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MKRP Voice</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="mark">MK</span><div><h1>MKRP VOICE</h1><small>PROXIMITY VOICE CHAT</small></div></div>
+      <span id="connection" class="pill">НЕПОВРЗАН</span>
+    </header>
+
+    <section id="joinPanel" class="panel">
+      <h2>Најава во Voice</h2>
+      <p>Прво во играта напиши <b>/voicecode</b>. Потоа внеси го Nickname-от и еднократниот код. Не внесувај ја лозинката од акаунтот.</p>
+      <form id="loginForm">
+        <label>MKRP Username<input id="username" name="username" maxlength="24" autocomplete="username" required spellcheck="false"></label>
+        <label>Еднократен Voice код<input id="voiceCode" name="code" type="text" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" autocomplete="one-time-code" required></label>
+        <button id="loginButton" type="submit">НАЈАВИ СЕ</button>
+      </form>
+      <p id="loginError" class="error" role="alert"></p>
+      <p class="hint">Кодот важи 90 секунди и може да се употреби само еднаш. Потребни услови: Level 3+, online, најавен во MKRP и без активен mute.</p>
+      <p id="serverStatus" class="server-status">Проверка на MKRP bridge...</p>
+</section>
+
+    <section id="voicePanel" class="panel hidden">
+      <div class="row"><div><h2>Voice контролен панел</h2><p id="whoami" class="hint"></p></div><button id="leave" class="secondary" type="button">ИЗЛЕЗ</button></div>
+      <div class="micbox"><div id="micIcon">🎙️</div><div><b id="micStatus">Подготвување микрофон...</b><small>Автоматско активирање според глас (VAD)</small></div><span id="talkBadge" class="pill">ТИШИНА</span></div>
+      <div class="meter"><div id="meterFill"></div></div>
+      <section class="radio-settings">
+        <h3>Избери радио режим</h3>
+        <label class="mode-option"><input type="radio" name="voiceMode" value="local" checked><span><b>1. Локално радио</b><small>Ги слушаш играчите во радиус од 20 метри.</small></span></label>
+        <label class="mode-option"><input id="orgMode" type="radio" name="voiceMode" value="org"><span><b>2. Организациско радио</b><small>Ги слушаш членовите на твојата организација каде било на мапата.</small><small id="orgModeHint" class="mode-hint"></small></span></label>
+        <label class="mode-option"><input type="radio" name="voiceMode" value="hybrid"><span><b>3. Локално + приватни контакти</b><small>Локалните играчи плус избраните Nickname-и.</small></span></label>
+        <div id="contactTools" class="contact-tools hidden">
+          <label for="contactNick">Додај приватен контакт (Nickname)</label>
+          <div class="add-contact"><input id="contactNick" maxlength="24" placeholder="Player_Name" autocomplete="off" spellcheck="false"><button id="addContact" type="button">ДОДАЈ</button></div>
+          <div id="contacts" class="contacts"><p class="hint">Немаш додадено контакти.</p></div>
+          <p id="contactMessage" class="hint" aria-live="polite">Листата се зачувува во овој browser.</p>
+        </div>
+      </section>
+      <div class="row section-heading"><h3>Поврзани играчи</h3><span class="hint">20 метри / радио</span></div>
+      <div id="players" class="players"><p class="hint">Чекам други играчи...</p></div>
+      <div class="footnote">Позицијата, Interior, Virtual World, Level, login и mute се читаат од GameMode. Browser-от не може да ги менува.</div>
+    </section>
+    <footer>MKRP Voice • WebRTC • SA-MP integration</footer>
+  </main>
+  <div id="audioBin" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
